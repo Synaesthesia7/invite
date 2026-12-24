@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>blue hour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/logo.css">
+<link rel="stylesheet" href="invite.css">
+</head>
+<body data-stage="dark">
+<canvas id="sea" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+
+<main>
+  <section class="st" id="s-seal" aria-label="A sealed invitation">
+    <p class="for">For <span data-t="name"></span></p>
+    <button id="seal" aria-describedby="hint" aria-label="Wax seal. Hold to break it."></button>
+    <div class="under">
+      <p id="hint">Press and hold the seal</p>
+      <button class="link" id="skip">Open without holding</button>
+    </div>
+  </section>
+
+  <section class="st" id="s-invite" aria-labelledby="h-invite">
+    <div class="col">
+      <h1 id="h-invite" tabindex="-1"><span data-t="host"></span> invites you.</h1>
+      <p class="who"><span data-t="name"></span><i data-t="no"></i></p>
+      <div class="voice" id="voice">
+        <button id="play" aria-label="Play the voice note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.5-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/><path class="q" d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/></svg></button>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <time id="vt">0:10</time>
+      </div>
+      <p class="slot" id="slot" hidden>Placeholder. <span data-t="host"></span>’s recording goes here.</p>
+      <button class="pill" id="toCard">See your card</button>
+    </div>
+  </section>
+
+  <section class="st" id="s-card" aria-labelledby="h-card">
+    <div class="stagecard" id="stagecard">
+      <div class="tilt" id="tilt">
+        <div class="card" id="card">
+          <div class="art"></div><div class="sheen"></div>
+          <div class="r1"><b class="logo"></b><span class="tag" data-t="tag"></span></div>
+          <div class="r2"><div><p class="nm" data-t="name"></p><p class="nr"><span data-t="no"></span> · since <span data-t="since"></span></p></div><b class="av"><span data-t="initial"></span></b></div>
+        </div>
+      </div>
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+    </div>
+    <div class="col">
+      <h2 id="h-card" tabindex="-1">Your card is ready.</h2>
+      <p class="sub">It is already in your name. Your code opens the door.</p>
+      <button class="code" id="code" aria-label="Copy the invite code"><span data-t="code"></span><em id="copied">Copy</em></button>
+      <button class="pill bright" id="go">Continue to the app</button>
+    </div>
+  </section>
+
+  <section class="st" id="s-closed" aria-labelledby="h-closed">
+    <div class="col">
+      <h2 id="h-closed" tabindex="-1">This invitation has closed.</h2>
+      <p class="sub" id="p-closed">If your membership is active, the blue hour bot can send you a new one.</p>
+    </div>
+  </section>
+</main>
+
+<p id="count">This invitation expires in <b id="left"></b></p>
+<button id="sound" class="link" aria-pressed="true">Sound on</button>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="h-sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <h2 id="h-sheet" tabindex="-1">Open blue hour</h2>
+    <p class="sub" id="plat"></p>
+    <ol id="steps"></ol>
+    <button class="pill" data-close>Done</button>
+  </div>
+</div>
+
+<noscript><p style="color:#fff;padding:40vh 24px;text-align:center">Please turn on JavaScript to open this invitation.</p></noscript>
+<script src="invite.js"></script>
+</body>
+</html>
